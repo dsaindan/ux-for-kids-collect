@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Kids Collect</title>
+<meta name="claude:search" content="A playful scrolling final-reflection website about designing digital products for kids, told through one verb, collect, across ages five, eight and thirteen. Readers flip cards, play a mini-game in each chapter, collect eight principle stickers into a tray, and find hidden Easter eggs. It reads like an illustrated museum catalogue crossed with a game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400..600,100,1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: my own reflective voice, warm and specific, playful but never childish
+   IDEA: a museum catalogue of things kids collected, whose pages grow up and can be played with
+   PICTURE: three living specimen tags, huge age numerals that count up, a mini-game per chapter
+   COLOUR and TYPE: paper; apricot (5), ink blue (8), lime on black (13); Bricolage Grotesque + Fraunces italic + Space Mono
+   LAYOUT: slim growth-chart rail, wide calm content column, chunked into flip cards */
+:root{color-scheme:light dark;--bg:light-dark(#F4EEE2,#15140F);--card:light-dark(#FFFFFF,#201E18);--ink:light-dark(#1A1814,#F1EBDD);--soft:light-dark(#4A4438,#C4BCAA);--mute:light-dark(#625A4B,#9D9583);--line:light-dark(#1A1814,#5A5446);--dash:light-dark(#857D6B,#6E6757);--coralT:light-dark(#B23E1F,#F07A5E);--blueT:light-dark(#2B3A8C,#A3B0F2);--limeT:light-dark(#566510,#C9E33A);--coral:#E5583A;--apri:#FF9A76;--blue:#2B3A8C;--lime:#C9E33A;--night:#16150F;--gold:#FFD400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(48px,6vw,104px) max(5vw,18px)}
+@media(min-width:1100px){.band{padding-left:clamp(110px,9vw,150px);padding-right:clamp(48px,6vw,96px)}}
+.wrap{max-width:1120px;margin:0 auto}
+.m{font-family:'Space Mono',monospace;font-size:13px}
+.f{font-family:'Fraunces',Georgia,serif;font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;font-weight:400}
+.cite{font-size:.86em;opacity:.78;white-space:nowrap}
+:focus-visible{outline:3px solid var(--coralT);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:30}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#five">Skip to chapter one</a>
+
+<style>
+.top{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px max(5vw,18px);border-bottom:1px solid var(--line);font-weight:800;font-size:15px}
+@media(min-width:1100px){.top{padding-left:clamp(110px,9vw,150px)}}
+.top a{text-decoration:none}
+.toc{position:relative;font-weight:600}
+.toc summary{list-style:none;border:1.5px solid var(--line);padding:0 14px;min-height:44px;display:flex;align-items:center;font-size:14px;cursor:pointer}
+.toc summary::-webkit-details-marker{display:none}
+.toc[open] summary{background:var(--ink);color:var(--bg)}
+.toc ol{position:absolute;right:0;top:calc(100% + 8px);z-index:25;list-style:none;margin:0;padding:6px;background:var(--card);border:1.5px solid var(--line);width:250px}
+.toc li a{display:flex;justify-content:space-between;gap:10px;padding:10px;font-size:15px;text-decoration:none}
+.toc li a:hover{background:var(--bg)}
+.toc li a span{color:var(--mute);font-family:'Space Mono',monospace;font-size:13px}
+.rail{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:20;display:none;background:var(--card);border:1.5px solid var(--line);padding:10px 6px;width:48px}
+.rail .rh{display:block;text-align:center;font:700 11px/1 'Space Mono',monospace;color:var(--mute);padding:2px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--dash)}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rail a{position:relative;display:flex;align-items:center;justify-content:center;height:34px;text-decoration:none;font-family:'Space Mono',monospace;font-size:13px;font-weight:700}
+.rail a::after{content:"";position:absolute;left:-7px;width:4px;height:0;background:var(--coralT);transition:height .25s}
+.rail a.on{color:var(--coralT)}.rail a.on::after{height:22px}
+.rail em{position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-4px,-50%);opacity:0;pointer-events:none;font:600 14px/1.2 'Bricolage Grotesque',sans-serif;font-style:normal;white-space:nowrap;background:var(--ink);color:var(--bg);padding:6px 10px;transition:.2s}
+.rail a:hover em,.rail a:focus-visible em{opacity:1;transform:translate(0,-50%)}
+@media(min-width:1100px){.rail{display:block}.top{display:none}}
+</style>
+<div class="top">
+<details class="toc"><summary>Contents</summary><ol>
+<li><a href="#top">Start <span>↑</span></a></li><li><a href="#five">Everything is a sound <span>Age 5</span></a></li><li><a href="#eight">Every part is for something <span>Age 8</span></a></li><li><a href="#thirteen">Every chat is evidence <span>Ages 12–15</span></a></li><li><a href="#changes">How the process changes <span>→</span></a></li><li><a href="#class">This class <span>♥</span></a></li><li><a href="#me">Hi, I'm Deeksha <span>☺</span></a></li><li><a href="#sources">Sources <span>¶</span></a></li></ol></details></div>
+<nav class="rail" aria-label="Growth chart: jump to a section"><span class="rh">age</span><ol>
+<li><a href="#top" aria-label="Start">↑<em>Start</em></a></li>
+<li><a href="#five" aria-label="Age 5: Everything is a sound">5<em>Age 5 · Everything is a sound</em></a></li>
+<li><a href="#eight" aria-label="Age 8: Every part is for something">8<em>Age 8 · Every part is for something</em></a></li>
+<li><a href="#thirteen" aria-label="Ages 12 to 15: Every chat is evidence">13<em>Ages 12–15 · Every chat is evidence</em></a></li>
+<li><a href="#changes">→<em>How the process changes</em></a></li>
+<li><a href="#class">♥<em>This class</em></a></li>
+<li><a href="#me" aria-label="About me">☺<em>Hi, I'm Deeksha</em></a></li>
+<li><a href="#sources">¶<em>Sources</em></a></li>
+</ol></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:.92;letter-spacing:-.035em}
+.hero h1 .f{color:var(--coralT);font-weight:500}
+.hero .lede{font-size:clamp(18px,2vw,21px);color:var(--soft);margin-top:22px;max-width:34ch}
+.psst{margin-top:18px;color:var(--mute)}
+.tags{position:relative;height:clamp(320px,34vw,420px)}
+.tag{position:absolute;background:var(--card);border:1.5px solid var(--line);padding:16px 18px;width:min(220px,50%);text-align:left;transition:transform .35s}
+.tag:hover{transform:rotate(0) scale(1.04)!important}
+.tag svg{display:block;height:44px;width:auto;overflow:visible}
+.tag .m{display:block;margin-top:10px;line-height:1.5}
+.tag.spin svg{animation:spin 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag.wob svg{animation:wob .6s}
+@keyframes wob{25%{transform:scaleX(1.25)}50%{transform:scaleX(.85)}75%{transform:scaleX(1.1)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.tags{height:350px}}
+</style>
+<header id="top" class="band"><div class="wrap hero">
+<div>
+<p class="m" style="color:var(--mute);margin-bottom:22px">Final reflection · INFO 697 UX Design for Kids · Deeksha Saindane, MS Information Experience Design · Fall 2026</p>
+<h1>I made kids collect things for <span class="f">a semester.</span></h1>
+<p class="lede">Three ages, three games, three teardowns and a lot of playtesting. Here's what it taught me about how kids grow, and what it takes to design for them.</p>
+<p class="psst m">Psst. The specimens are alive. Tap them.</p>
+</div>
+<div class="tags" aria-label="Three collected specimens, each can be tapped">
+<button class="tag" id="tMoo" style="left:2%;top:2%;transform:rotate(-5deg)" aria-label="Specimen one, a moo. Tap to hear it.">
+<svg viewBox="0 0 120 44" aria-hidden="true"><path d="M2 22 Q9 4 16 22 T30 22 T44 22 T58 22 T72 22 T86 22 T100 22 T114 22" fill="none" stroke="#E5583A" stroke-width="4" stroke-linecap="round"/></svg>
+<span class="m">No. 001: a moo<br>Collected at age 5<br>Sound Book</span></button>
+<button class="tag" id="tGear" style="right:0;top:25%;transform:rotate(6deg)" aria-label="Specimen two, a gear. Tap to spin it.">
+<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="13" fill="none" stroke="#2B3A8C" stroke-width="4"/><circle cx="22" cy="22" r="4.5" fill="#2B3A8C"/><path d="M22 2v8M22 34v8M2 22h8M34 22h8M8 8l5.5 5.5M30.5 30.5L36 36M36 8l-5.5 5.5M13.5 30.5L8 36" stroke="#2B3A8C" stroke-width="4" stroke-linecap="round"/></svg>
+<span class="m">No. 002: a gear<br>Collected at age 8<br>Skyline Salvagers</span></button>
+<button class="tag" id="tFlag" style="left:14%;bottom:2%;transform:rotate(-1.5deg)" aria-label="Specimen three, a flag. Tap to change its color.">
+<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M9 4v38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path id="flagCloth" d="M11 6h25l-6 9 6 9H11z" fill="#FFD400" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+<span class="m" id="flagTxt">No. 003: a yellow flag<br>"kinda sus"<br>Flag or Not?</span></button>
+</div>
+</div></header>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,64px);border-top:1px solid var(--line)}
+.intro h2{font-size:clamp(30px,4vw,48px)}
+.arc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.arc div{border:1.5px solid var(--line);padding:16px;background:var(--card)}
+.arc b{display:block;font-size:20px;line-height:1.1;margin:6px 0 4px}
+.arc small{color:var(--soft);font-size:14px;line-height:1.4;display:block}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(32px,4vw,48px);border-block:1.5px solid var(--line)}
+.nums div{padding:18px 14px;border-left:1px solid var(--dash)}.nums div:first-child{border-left:0}
+.nums b{display:block;font-size:clamp(34px,4vw,52px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.nums span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.35}
+@media(max-width:860px){.intro,.arc{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(odd){border-left:0}.nums div{border-top:1px solid var(--dash)}}
+</style>
+<section class="band"><div class="wrap">
+<div class="intro">
+<h2>One verb followed me through three ages.</h2>
+<div>
+<p>In September, my team (Anika, Jane and I) drew the verb <i>collect</i> and kept it all semester while our user grew up: five, then eight, then thirteen. We took turns leading. I led and built Sound Book, wrote the concept and story for Skyline Salvagers, which Jane led and built, and came up with and built Flag or Not?. I also tore down one product each round: Toca Boca Jr., Animal Jam and Kahoot!</p>
+<p>One verb turned out to be the best lens for seeing development. The action never changed. What kids collected did, and so did what it meant to them.</p>
+<div class="arc">
+<div><span class="m" style="color:var(--coralT)">Age 5</span><b>Sounds</b><small>Collected for the joy of the thing itself</small></div>
+<div><span class="m" style="color:var(--blueT)">Age 8</span><b>Parts</b><small>Collected because they can be used for something</small></div>
+<div><span class="m" style="color:var(--limeT)">Ages 12–15</span><b>Judgments</b><small>Collected because they say who you are</small></div>
+</div>
+</div>
+</div>
+<style>.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,48px)}.glance b{display:block;font-family:'Space Mono',monospace;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:4px}.glance span{font-size:16px;line-height:1.45}@media(max-width:860px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<div class="glance" aria-label="At a glance">
+<div><b>My role</b><span>Round 1: led design, build and presentation. Round 2: concept and storyline, case study with Anika. Round 3: concept, story and the final build. Research and a product teardown every round.</span></div>
+<div><b>Team</b><span>Team Collect: Deeksha Saindane, Anika Majumder, Jane Nguyen</span></div>
+<div><b>Tools</b><span>FigJam, Figma Make, Lovable, Claude, Firebase, GitHub, Vercel</span></div>
+<div><b>Timeline</b><span>September to December 2026, three four-week sprints at Pratt Institute</span></div>
+</div>
+<div class="nums" aria-label="The semester in numbers">
+<div><b data-n="3">3</b><span>playable games built by our team</span></div>
+<div><b data-n="4">4</b><span>iPads in our first playtest, from a 2013 Air to a 2023 Air</span></div>
+<div><b data-n="7">7</b><span>trade attempts in my Animal Jam teardown. Two went through.</span></div>
+<div><b data-n="10">10</b><span>sounds to collect across Sound Book's two worlds</span></div>
+<div><b data-n="6">6</b><span>Standards a teen can collect in Flag or Not?</span></div>
+</div>
+</div></section>
+
+<style>
+.ch{position:relative;overflow:hidden}
+.ch .num{position:absolute;right:-.04em;top:-.12em;font-weight:800;font-size:clamp(220px,32vw,440px);line-height:.85;letter-spacing:-.06em;background:none;border:0;padding:0;z-index:0}
+.ch .num:hover{animation:boing .5s}
+@keyframes boing{30%{transform:scale(1.06,.94)}60%{transform:scale(.97,1.04)}}
+.ch .head,.ch .grid3,.ch .deckw,.ch .game,.ch .part,.ch .pull,.ch .quote,.ch .stance,.ch .play,.ch .todo{position:relative;z-index:1}
+.ch .head{max-width:640px;margin-bottom:clamp(28px,4vw,48px)}
+.ch .head .m{display:block;margin-bottom:12px}
+.ch h2{font-size:clamp(40px,6vw,76px)}
+.ch .sub{font-size:clamp(18px,2vw,21px);margin-top:16px;max-width:38ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.5vw,36px)}
+.grid3 h3{font-size:21px;margin-bottom:10px;letter-spacing:-.015em}
+.grid3 p{font-size:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:clamp(36px,5vw,56px) 0 16px;padding-top:20px;border-top:1.5px solid currentColor}
+.sec h3{font-size:clamp(24px,2.6vw,30px)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.deck{grid-template-columns:1fr}}
+.flip{display:grid;perspective:1200px;background:none;border:0;padding:0;text-align:left;min-height:220px}
+.flip>span{grid-area:1/1;display:flex;flex-direction:column;padding:20px;border:1.5px solid currentColor;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.flip .fr{transform:rotateY(0)}
+.flip .bk{transform:rotateY(180deg)}
+.flip[aria-pressed=true] .fr{transform:rotateY(-180deg)}
+.flip[aria-pressed=true] .bk{transform:rotateY(0)}
+.flip .fr b{font-size:22px;line-height:1.1;letter-spacing:-.015em;margin:10px 0 0}
+.flip .fr i{margin-top:auto;padding-top:16px;font-style:normal;font-family:'Space Mono',monospace;font-size:13px}
+.flip .bk{font-size:15.5px;line-height:1.5}
+.flip .bk strong{display:block;font-size:13px;font-family:'Space Mono',monospace;font-weight:700;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.flip .bk{visibility:hidden}.flip[aria-pressed=true] .bk{visibility:visible}.flip[aria-pressed=true] .fr{visibility:hidden}.flip>span{transform:none!important}}
+.part{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;margin-top:clamp(36px,5vw,56px);padding-top:22px;border-top:1.5px solid currentColor}
+.part p{font-size:17px;max-width:74ch}
+@media(max-width:700px){.part{grid-template-columns:1fr;gap:8px}}
+.pull{margin:clamp(28px,4vw,44px) 0 0;font-size:clamp(22px,2.6vw,30px);line-height:1.25;max-width:32ch}
+.game{margin-top:clamp(36px,5vw,56px);padding:clamp(20px,3vw,32px);border:1.5px solid currentColor}
+.game .gh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:16px}
+.game h3{font-size:clamp(22px,2.4vw,28px)}
+.gbtn{min-height:48px;padding:0 18px;border:1.5px solid currentColor;background:transparent;font-weight:700;font-size:16px}
+.say{font-size:clamp(19px,2.2vw,24px);font-weight:700;min-height:1.4em;margin:6px 0 14px}
+.toast{position:fixed;left:16px;bottom:16px;z-index:40;max-width:300px;background:var(--ink);color:var(--bg);padding:12px 14px;font-weight:600;font-size:15px;line-height:1.35;transform:translateY(140%);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.toast.show{transform:none}
+@media(min-width:1100px){.toast{left:80px}}
+</style>
+
+<style>
+.c5{background:var(--apri);color:#1A1814}
+.c5 .num{color:#1A1814}
+.c5 .m{color:#6A2A14}
+.c5 .flip>span{background:#FFB597}
+.c5 .flip .bk{background:#FFF3EC}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.animals button{min-height:96px;border:1.5px solid #1A1814;background:#FFF3EC;font-weight:800;font-size:clamp(15px,1.8vw,19px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .2s}
+.animals button:active{transform:scale(.95)}
+.animals button.glow{animation:glow 1s 2}
+.animals button.got{background:#1A1814;color:#FFF3EC}
+@keyframes glow{50%{box-shadow:0 0 0 8px #FFF3EC,0 0 0 11px #1A1814;transform:scale(1.05)}}
+.animals svg{width:34px;height:34px}
+.jar{display:flex;gap:6px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.jar i{width:26px;height:26px;border:1.5px dashed #6A2A14;border-radius:50%}
+.jar i.on{background:#1A1814;border:1.5px solid #1A1814}
+@media(max-width:600px){.animals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="five" class="band ch c5"><div class="wrap">
+<button class="num" data-age="5" aria-label="Five. Tap me.">5</button>
+<div class="head">
+<span class="m">Chapter one · preoperational · Sound Book · my concept, my build</span>
+<h2>Everything is a sound.</h2>
+<p class="sub">At five, a cow isn't a category yet. It's a moo you can make happen with one tap.</p>
+</div>
+<div class="grid3">
+<div>
+<h3>Who I was designing for</h3>
+<p>Five-year-olds think in symbols and pretend play, but fix on one obvious feature at a time and see the world from their own point of view <span class="cite">(McLeod, 2025)</span>. Most can't read yet, and small targets defeat developing fine motor skills <span class="cite">(Liu, 2018)</span>. Every tap needs an instant answer.</p>
+</div>
+<div>
+<h3>What I made</h3>
+<p>Sound Book is a tap-only iPad game with two worlds, Farm and Vehicles. A voice gives a clue, the child taps the animal, hears it, and a sticker flies into their book. A wrong tap makes the right one glow. We swapped robotic AI voices for a friend recorded in a studio, because the voice is the interface.</p>
+</div>
+<div>
+<h3>What the test taught me</h3>
+<p>Our five-year-old playtester had never heard the word "strut" and was sure our goat was a sheep. Both made sense to me. Abby asked something bigger: what is collecting for if you never get to use what you collect? That question shaped my semester.</p>
+</div>
+</div>
+
+<style>
+.real{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:clamp(36px,5vw,56px);padding:clamp(20px,3vw,28px);border:1.5px solid currentColor}
+.real h3{font-size:clamp(22px,2.4vw,28px);margin:6px 0 6px}
+.real p{font-size:16px;margin:0}
+.real a,.real .soon{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;font-weight:800;text-decoration:none;font-size:16px;border:1.5px solid currentColor;white-space:nowrap}
+.real a{background:#1A1814;color:#FFF3EC}
+.real .soon{border-style:dashed;font-weight:600}
+@media(max-width:860px){.real{grid-template-columns:1fr!important}}
+.fig5{float:right;width:min(280px,42%);margin:0 0 16px 28px;transform:rotate(1.5deg);background:#FFF3EC;border:1.5px solid #1A1814;padding:10px 10px 12px}
+.fig5 img{display:block;width:100%;height:auto}
+.fig5 figcaption{font-size:14px;line-height:1.4;margin-top:8px}
+@media(max-width:700px){.fig5{float:none;width:100%;margin:0 0 16px}}
+</style>
+<div class="real" style="grid-template-columns:minmax(0,280px) minmax(0,1fr) auto">
+<button class="ph" data-src="playtest.jpg" data-cap="Our five-year-old playtester choosing a world on the Sound Book home screen." style="cursor:zoom-in"><img src="playtest.jpg" alt="A five-year-old pointing at the Farm tile on the Sound Book home screen on a laptop" loading="lazy" style="display:block;width:100%;height:auto;border:1.5px solid #1A1814"></button>
+<div><span class="m">No. 001 · play the real thing</span><h3>Sound Book, Farm and Vehicles, with every recorded voice.</h3><p>Built for an iPad held sideways. Tap, listen, collect all five, then open the sticker book. The photo is our five-year-old playtester picking her first world.</p></div>
+<a href="https://bit.ly/4hS2cqp">Play Sound Book</a>
+</div>
+
+<div class="deckw">
+<div class="sec"><h3>The decisions behind it</h3><span class="m">Tap a card to flip it</span></div>
+<div class="deck">
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">My teardown · what works</span><b>A monster that teaches without words</b><i>Flip →</i></span><span class="bk"><strong>What I saw</strong>In Toca Boca Jr.'s Kitchen 2, the monster opens his mouth for food that's ready and keeps it shut for raw fish. No text, no tutorial.<strong style="margin-top:12px">What it taught me</strong>For a child who can't read yet, the character can be the instructions. It's why every Sound Book prompt is spoken and the right animal glows instead of a label appearing.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">My teardown · what I'd change</span><b>Where discovery runs out</b><i>Flip →</i></span><span class="bk"><strong>What I saw</strong>Seasoned raw fish still gets eaten, a neutral face says nothing, dragging is hard under seven, and the game never ends.<strong style="margin-top:12px">What it taught me</strong>Open-ended play still needs feedback a child can read. Sound Book gives every tap a clear yes or a gentle hint, and every world a real ending.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Decision 01</span><b>Describe it, don't name it</b><i>Flip →</i></span><span class="bk"><strong>Why</strong>"Find the cow" is a matching game. A clue that describes the animal makes kids listen, then look. Every animal and vehicle got two kinds of prompt, a describe-it clue and a sound-first clue, so a child who missed one could catch the other.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Decision 02</span><b>A glow, never a buzzer</b><i>Flip →</i></span><span class="bk"><strong>Why</strong>Five-year-olds read a buzzer as "you're bad at this." After a wrong tap, the right animal gently pulses and a voice says "uh oh," "look closely" or "you can do this." Errors became hints instead of punishments.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Decision 03</span><b>Finish one world to unlock the next</b><i>Flip →</i></span><span class="bk"><strong>Why</strong>Vehicles stays locked until all five farm sounds are collected. That gives a five-year-old one clear goal and a real ending, something my Toca teardown showed was missing. Finishing is its own reward.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Decision 04</span><b>A column just for grown-ups</b><i>Flip →</i></span><span class="bk"><strong>Why</strong>Pause, mute and the parent profile live in one strip on the left edge, away from where small hands tap. The home screen says the child's name, like "Abby's Sound Book," because five-year-olds love seeing that something is theirs.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Testing</span><b>Four iPads and one very honest five-year-old</b><i>Flip →</i></span><span class="bk"><strong>What happened</strong>We tested on Abby's iPads, from a 2013 Air to a 2023 Air, so I made sure the game ran on old browsers too. Then a real five-year-old played it, and she taught us more than any review could.</span></button>
+</div>
+</div>
+
+<div class="part"><span class="m">My part</span><div>
+<figure class="fig5"><button class="ph" data-src="whiteboard.jpg" data-cap="Planning Sound Book on the whiteboard. Ocean was still on the list then." style="all:unset;cursor:zoom-in;display:block"><img src="whiteboard.jpg" alt="Two teammates writing a Sound Book plan on a whiteboard, with columns for Farm, Ocean and Vehicles" loading="lazy" width="1050" height="1400"></button><figcaption class="f">Planning Sound Book. Ocean was still on the list then.</figcaption></figure>
+<p>I led this round and built the game: the hand-painted style, the voice prompts, and the prototype twice, first in Lovable, then in Figma Make. Jane recorded the vehicle sounds, Anika voiced some feedback lines and our friend Tariq recorded the rest. I learned to design in moments (intro, prompt, right tap, wrong tap, level complete), each with its own sound and feeling.</p>
+<p>The hardest part was cutting things I liked: the Jungle and Ocean worlds and the "spot the cow" prompts. Every cut made the game easier for a five-year-old to finish.</p>
+<p style="margin:0">Abby's feedback became our checklist for Round 2: deeper research, a clear reason our concept won, centered touch targets and simpler words.</p>
+</div></div>
+
+</div></section>
+
+<style>
+.c8{background:var(--blue);color:#F4EEE2;background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:22px 22px}
+.c8 .num{color:transparent;-webkit-text-stroke:3px #F4EEE2;font-weight:600;font-variation-settings:'wdth' 75}
+.c8 h2,.c8 h3,.c8 .flip .fr b{font-variation-settings:'wdth' 80}
+.c8 .m{color:#C8D0F5}
+.c8 .flip>span{background:#25337A}
+.c8 .flip .bk{background:#F4EEE2;color:#1A1814}
+.c8 .flip .bk strong{color:#2B3A8C}
+.c8 .quote{border:1.5px dashed #C8D0F5;padding:20px 22px;margin-top:clamp(36px,5vw,56px);max-width:820px}
+.c8 .quote p{font-size:clamp(18px,2vw,21px);margin:8px 0 0;max-width:none}
+.rig{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.scene{position:relative;height:200px;border:1.5px solid #C8D0F5;overflow:hidden}
+.isl{position:absolute;bottom:0;height:60px;background:#F4EEE2}
+.crate{position:absolute;left:14%;bottom:60px;width:34px;height:34px;background:var(--gold);border:2px solid #1A1814}
+.crate.go1{animation:short 1.2s forwards}.crate.go2{animation:good 1.2s forwards}.crate.go3{animation:over 1.2s forwards}
+@keyframes short{50%{transform:translate(120px,-90px)}100%{transform:translate(200px,120px) rotate(90deg)}}
+@keyframes good{50%{transform:translate(170px,-110px)}100%{transform:translate(clamp(260px,40vw,330px),0) rotate(360deg)}}
+@keyframes over{40%{transform:translate(200px,-150px)}100%{transform:translate(560px,-40px) rotate(540deg)}}
+.springs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.springs button[aria-pressed=true]{background:#F4EEE2;color:#2B3A8C}
+.bp{display:flex;gap:6px;margin-top:10px}
+.bp i{width:22px;height:22px;border:1.5px dashed #C8D0F5}.bp i.on{background:var(--gold);border:1.5px solid #F4EEE2}
+@media(max-width:760px){.rig{grid-template-columns:1fr}}
+</style>
+<section id="eight" class="band ch c8"><div class="wrap">
+<button class="num" data-age="8" aria-label="Eight. Tap me.">8</button>
+<div class="head">
+<span class="m">Chapter two · concrete operational · Skyline Salvagers (my concept and story, Jane's lead and build) + my Animal Jam teardown</span>
+<h2>Every part is for something.</h2>
+<p class="sub">At eight, a collection is a toolkit. Kids want to sort it, compare it and build with it.</p>
+</div>
+<div class="grid3">
+<div>
+<h3>Who I was designing for</h3>
+<p>Around seven, kids classify by more than one feature, put things in order and reason logically about what they can see <span class="cite">(McLeod, 2026)</span>. Working memory is still growing <span class="cite">(Best &amp; Miller, 2010)</span>, and fairness matters fiercely: eight-year-olds will turn down a reward rather than accept an unfair split <span class="cite">(Blake &amp; McAuliffe, 2011)</span>.</p>
+</div>
+<div>
+<h3>What my teardown found</h3>
+<p>I spent two and a half hours in Animal Jam on a new account. Play pays in gems, but other players sell in sapphires, which mostly cost money. Fifth graders spot some manipulative designs but miss others <span class="cite">(Schäfer et al., 2024)</span>, and that gap is where a two-currency economy works.</p>
+</div>
+<div>
+<h3>What we made</h3>
+<p>Pepper the mail pigeon needs a crate carried across a gap in a floating city. Kids salvage parts from junk, build an invention and test it. A failed test shows exactly what went wrong, there are three ways across, and every success becomes a blueprint.</p>
+</div>
+</div>
+
+<div class="real" style="border-color:#C8D0F5">
+<div><span class="m">No. 002 · play the real thing</span><h3>Skyline Salvagers: salvage, build, test, try again.</h3><p>Help Pepper get the crate across. Three ways to succeed, and every miss tells you why.</p></div>
+<a href="https://skyline-salvagers.vercel.app/" style="background:#F4EEE2;color:#2B3A8C;border-color:#F4EEE2">Play Skyline Salvagers</a>
+</div>
+
+<div class="deckw">
+<div class="sec"><h3>Inside my Animal Jam teardown</h3><span class="m">Tap a card to flip it</span></div>
+<div class="deck">
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">What works</span><b>A fair trade window</b><i>Flip →</i></span><span class="bk"><strong>What I saw</strong>Offers update live, acceptance resets if anyone changes the deal, and a "You will GET / You will LOSE" screen spells it out. Both of my trades turned into friendships.<strong style="margin-top:12px">What it taught me</strong>Good process can make an exchange feel fair even when the economy isn't. Kids this age care about fairness in both directions, so the rules have to be visible.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">What breaks</span><b>5 of 7 trades went nowhere</b><i>Flip →</i></span><span class="bk"><strong>What I saw</strong>Five of my seven attempts ended in "too busy" or "declined," with one OK button and no reason. It took me an hour and a half to find the trade button at all.<strong style="margin-top:12px">What it taught me</strong>A dead end teaches a child nothing. Every failure should say what happened and what to try next, which became "Failure points forward" in Skyline Salvagers.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">The money</span><b>Gems vs. sapphires</b><i>Flip →</i></span><span class="bk"><strong>What I saw</strong>Play pays in gems, but players sell in sapphires, which mostly cost money. The first shop I visited priced items at 30 to 350 sapphires. I had 0, and at 10 free a month the cheapest would take three months.<strong style="margin-top:12px">What it taught me</strong>A child can only judge fairly what the interface lets them see. That's why Skyline Salvagers has no currency at all: a part's value is what it does.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">The parent</span><b>A yes that's easy to give</b><i>Flip →</i></span><span class="bk"><strong>What I saw</strong>The child is rewarded before a parent approves, the parent email never mentions chat or trading, consent is pre-ticked, and trading is on by default.<strong style="margin-top:12px">What it taught me</strong>The parent is a second user, and a flow built to say yes fails them. Since then I ask what the adult actually sees before they agree to anything. In Flag or Not?, the secret case is never saved.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">What I'd suggest</span><b>A beginners' trading post</b><i>Flip →</i></span><span class="bk"><strong>What I saw</strong>Newcomers in my session traded most generously with other newcomers. I suggested a marked spot for them, a plain value check before Accept, failure messages with a next step, and a trade log for parents.<strong style="margin-top:12px">What it taught me</strong>The best fixes build on what kids already do. Watching who traded with whom told me more than any rule could.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Our process</span><b>How we picked the idea</b><i>Flip →</i></span><span class="bk"><strong>What we did</strong>A FigJam mind map, concept cards, How Might We questions, then paper Crazy 8s. My three concepts were Creature Lab, Pond Keeper and Skyline Salvagers, and we scored every idea against our needs statement.<strong style="margin-top:12px">What it taught me</strong>Pond Keeper lost because it asked kids to juggle several variables at once, which our research said is hard at eight. The research picked the concept, not our favorites.</span></button>
+</div>
+</div>
+
+<div class="quote">
+<span class="m">Our user needs statement</span>
+<p class="f">"A child aged 8 to 9 who gathers things needs to use what they collect to build and solve something of their own … so that collecting feels like making, not just keeping."</p>
+<p style="font-size:16px;margin-top:12px;color:#DCE2FA">This was our answer to Abby's Round 1 question. Her notes this round (carry every part of the statement into the game, sketch before building with AI, test every word) went straight into Flag or Not?</p>
+</div>
+
+<div class="part" style="border-color:#C8D0F5"><span class="m">My part</span><div>
+<p>I wrote the concept and storyline: Pepper, the crate, the gap and the salvage, build, test flow. Jane led from there, and the visuals and build are hers. Anika and I wrote the case study.</p>
+<p style="margin:0">Handing over the lead taught me to give my idea to someone else and watch it become better than I'd imagined.</p>
+</div></div>
+</div></section>
+
+<style>
+.c14{background:var(--night);color:#F1EBDD}
+.c14 .num{color:var(--lime);font-weight:300;letter-spacing:-.07em}
+.c14 h2,.c14 h3{font-weight:500;letter-spacing:-.03em}
+.c14 .m{color:#9D9583}
+.chat{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:0 0 18px}
+.bub{padding:9px 14px;border-radius:18px;font-size:15px;line-height:1.35;max-width:88%}
+.bub.l{background:#2A2822;align-self:flex-start;border-bottom-left-radius:5px}
+.bub.r{background:var(--lime);color:#16150F;align-self:flex-end;border-bottom-right-radius:5px}
+.court{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.flags{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.flags button{min-height:52px;padding:0 18px;border:2px solid #F1EBDD;background:transparent;font-weight:800;font-size:16px}
+.flags button[data-f=g]{border-color:#3BBF5A}.flags button[data-f=y]{border-color:#FFD400}.flags button[data-f=r]{border-color:#FF5A5F}
+.flags button.pick{color:#16150F}.flags button.pick[data-f=g]{background:#3BBF5A}.flags button.pick[data-f=y]{background:#FFD400}.flags button.pick[data-f=r]{background:#FF5A5F}
+.stamp{display:inline-block;font-weight:800;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;border:4px solid var(--lime);color:var(--lime);padding:4px 14px;transform:rotate(-6deg) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stamp.show{transform:rotate(-6deg) scale(1)}
+.stds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stds span{border:1.5px solid var(--lime);color:#F1EBDD;padding:6px 12px;font-size:14px;font-weight:600}
+.play{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
+.play .card{background:#F4EEE2;color:#16150F;padding:22px 24px}
+.play .card h3{font-size:24px;margin:6px 0 10px;font-weight:700}
+.play .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.play .btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #16150F;font-weight:700;text-decoration:none;font-size:15px}
+.play .btns a.go{background:var(--lime)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 14px 34px;font-size:16px;color:#C4BCAA;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border:1.5px solid var(--lime);color:var(--lime);font:700 13px/21px 'Space Mono',monospace;text-align:center}
+.steps b{color:#F1EBDD}
+.c14 .flip>span{background:#1F1D17;border-color:#5A5446}
+.c14 .flip .bk{background:var(--lime);color:#16150F}
+.c14 .flip .fr i{color:var(--lime)}
+.todo{border:1.5px dashed var(--lime);padding:22px;margin-top:clamp(36px,5vw,56px)}
+.todo h3{color:var(--lime);font-size:22px;margin-bottom:8px}
+.todo ul{margin:0;padding-left:20px;color:#C4BCAA;font-size:16px}
+.stance{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;border-top:1px solid #3A372E;padding-top:28px}
+@media(max-width:800px){.court,.play,.stance{grid-template-columns:1fr}}
+</style>
+<section id="thirteen" class="band ch c14"><div class="wrap">
+<button class="num" data-age="13" aria-label="Thirteen. Tap me.">13</button>
+<div class="head">
+<span class="m">Chapter three · formal operational · ages 12 to 15 · Flag or Not? · my concept, story and build</span>
+<h2>Every chat is evidence.</h2>
+<p class="sub">At thirteen, what you collect is your own standards, and you build them by arguing with your friends.</p>
+</div>
+<div class="grid3">
+<div>
+<h3>Who I'm designing for</h3>
+<p>Teens can reason about "it depends," but impulse control is still developing and friends start to matter more than family <span class="cite">(Rood, 2026)</span>. Peers, online life and romance become central <span class="cite">(Mori et al., 2026)</span>, and 36% of teens use at least one major platform almost constantly <span class="cite">(Faverio &amp; Sidoti, 2025)</span>.</p>
+</div>
+<div>
+<h3>What I built</h3>
+<div class="chat" aria-label="Example evidence from a case">
+<span class="bub l">Exhibit C: he sent you 5 texts in 4 minutes</span>
+<span class="bub r">kinda sus 🟡</span>
+<span class="bub l">Plot twist: her phone was on 4%</span>
+</div>
+<p>Flag or Not? turns friends into a jury. The laptop is the courtroom, phones join by QR code, and each case has four exhibits of chat evidence. Everyone flags in secret, the votes flip at once, and a split stamps <i>Objection!</i> with 20 seconds of hot takes per side. Then a plot twist drops and everyone gets one re-flag.</p>
+</div>
+<div>
+<h3>Where the collecting is</h3>
+<p>Every flag becomes a card in your Flag Book, and two on the same theme unlock a Standard: a short line about what you won't settle for. Sounds at five, parts at eight, values here. The rule fits in five words: <b>Read it. Flag it. Flip it. Talk it. Keep it.</b></p>
+<div class="stds" aria-label="The six Standards"><span>Make room for my people</span><span>My phone, my space</span><span>Trust, not tracking</span><span>Care looks like effort</span><span>Online is real life</span><span>My no is a full sentence</span></div>
+</div>
+</div>
+
+<div class="play">
+<div class="card">
+<span class="m" style="color:#6A2A14">No. 003 · play the real thing</span>
+<h3>Three cases, one secret case, and a courtroom in comic style.</h3>
+<p style="font-size:16px;margin:0">Cases include "The Jayden situation" (a Spring Fling, a "just in case" password, five texts in four minutes), "Who made the burner?" (a sleepover and an anonymous gossip account) and "Two months in." Best with 3 to 6 friends in the same room.</p>
+<div class="btns"><a class="go" href="https://flag-or-not.vercel.app/">Play Flag or Not?</a></div>
+</div>
+<div>
+<span class="m">How it got here</span>
+<ol class="steps" style="margin-top:14px">
+<li><b>Anika's first build.</b> A story mode with an explore map, four flag tokens and a Case round.</li>
+<li><b>A hard critique.</b> Too many modes, a yellow flag nobody agreed on, and a snooping mechanic that contradicted our own "My phone, my space" Standard.</li>
+<li><b>One simple loop.</b> I cut it down to read, flag, flip, talk, keep.</li>
+<li><b>Four looks.</b> Zine collage, Y2K group chat, courtroom comic and bedroom wall. Courtroom comic won, with chunky Y2K chat bubbles.</li>
+<li><b>Built, then grown.</b> The game, then the secret case, Standards, sound and motion, then a multiplayer phone version.</li>
+</ol>
+</div>
+</div>
+
+<div class="deckw">
+<div class="sec"><h3>The choices that keep it safe</h3><span class="m">Tap a card to flip it</span></div>
+<div class="deck">
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Safety</span><b>The secret case</b><i>Flip →</i></span><span class="bk"><strong>Real stories, no real names</strong>Players can privately write a real situation or skip, and both look identical. Names and @handles are swapped for code names with a live preview. It plays anonymously, ends with supportive "Notes from the jury," and is never saved.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Meaning</span><b>Why yellow matters</b><i>Flip →</i></span><span class="bk"><strong>Worth a conversation</strong>Teen relationship talk tends to collapse into "red flag, dump them." Yellow always means "talk about it," because that's the skill a thirteen-year-old actually needs to practice. Every red flag links to a teen relationship helpline.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Scoring</span><b>No right answers</b><i>Flip →</i></span><span class="bk"><strong>Titles, not scores</strong>The game never marks a flag correct. End titles celebrate how you played: The Careful One, U-Turn Champ, Fence Sitter. That pushes against designs that flatter users or use guilt and FOMO to keep them <span class="cite">(Andoh, 2026)</span>.</span></button>
+</div>
+</div>
+
+<div class="stance">
+<div><span class="m">Where I land</span><h3 style="font-size:clamp(24px,3vw,32px);margin-top:10px">Teens need practice making judgments, not just more rules.</h3></div>
+<div>
+<p>Haidt argues phone-based childhood drives teen anxiety <span class="cite">(Haidt, 2024)</span>, and I take engagement-driven design seriously. But in a UK study of 1,200+ teens, strict and loose school phone rules showed no difference in mental health or grades <span class="cite">(Anderson, 2025)</span>. Autonomy-granting monitoring is linked to teens being more open <span class="cite">(AAP, 2025)</span>, and lectures tend to fail with teens <span class="cite">(Yeager et al., 2018)</span>.</p>
+<p style="margin:0">So Flag or Not? doesn't lock anything. It gives teens practice at what no parental control can: deciding what is and isn't OK, and saying it out loud.</p>
+</div>
+</div>
+
+<div class="part" style="border-color:#3A372E"><span class="m">My part</span><div>
+<p>I came up with the concept and story and built the final game. Anika made the first version, which gave us something real to react to, and the research was shared.</p>
+<p>Shipping it was new to me: Firebase so every phone stays in sync, GitHub, then Vercel. Watching a room of phones join a game I'd built was one of my favorite moments of the semester.</p>
+<p>My Kahoot! teardown showed me what to borrow (joining in seconds, a loud reveal) and what to leave out (right answers, rewarding speed).</p>
+<p style="margin:0">The lesson was cutting. If a teenager at a sleepover can't learn the game in five words, it isn't done.</p>
+</div></div>
+
+<div class="todo">
+<span class="m" style="color:var(--lime)">Class playtest</span>
+<h3>The room was loud, and that was the data.</h3>
+<p style="color:#C4BCAA;font-size:16px">People laughed the whole way through, and every plot twist got a "wait, really?" Talking about other people's relationships is irresistible at this age, so the game gives that curiosity a safe target: fictional chats, never anyone real.</p>
+<div style="margin-top:18px;border-top:1px solid #3A372E;padding-top:16px">
+<h3 style="color:#F1EBDD;font-size:19px">The conversation that sharpened my own principle</h3>
+<p>Classmates asked: what if a whole friend group agrees something unhealthy is fine? That made my favorite rule, "no right answers," better. Next version: a short outside note after everyone has voted and talked, sharper hot-take prompts, and optional anonymous voting.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.changes h2{font-size:clamp(32px,4.4vw,54px);max-width:18ch}
+.changes .deck{margin-top:32px}
+.changes .flip>span{background:var(--card)}
+.changes .flip .bk{background:var(--ink);color:var(--bg)}
+</style>
+<section id="changes" class="band changes"><div class="wrap">
+<span class="m" style="color:var(--mute)">Designing for kids vs. designing for adults</span>
+<h2 style="margin-top:12px">Six things that work differently when your user is a kid.</h2>
+<p style="color:var(--soft);margin-top:14px">The UX process I learned for adults doesn't transfer as is. Here's what changes, from research to the last test.</p>
+<div class="deck">
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Research</span><b>Watch more than you ask</b><i>Flip →</i></span><span class="bk"><strong>Methods that work with kids</strong>A parent gives consent, but the child has to agree too, and can stop anytime <span class="cite">(Kaplan, 2026)</span>. Kids are often shy with an unfamiliar adult, so "did you like it?" tells you very little. Rapport, breaks and watching what they actually do tell you much more <span class="cite">(Kendrick, 2019; Huang et al., 2022)</span>.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Accessibility</span><b>Three layers, not one</b><i>Flip →</i></span><span class="bk"><strong>Cognitive, physical, emotional</strong>Cognitive: words they know, one idea at a time. Physical: big targets toward the middle of the screen. Emotional: a wrong tap gets "you can do this," never a buzzer. For teens, emotional accessibility means no shaming and no "right answer."</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Play</span><b>Play is the material</b><i>Flip →</i></span><span class="bk"><strong>Not a reward on top</strong>For kids, play is the product. Toca Boca builds by testing playful prototypes with kids early and often <span class="cite">(Cone, 2016)</span>. Our best features were all play mechanics: the glow, the failed test, the plot twist.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Prototyping</span><b>Test on their hardware</b><i>Flip →</i></span><span class="bk"><strong>And sketch before you prompt</strong>Our first playtest ran on iPads as old as 2013. AI makes building fast, but Abby was right that a rough wireframe has to come first. Speed can hide a flow that doesn't make sense.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Development</span><b>Know the stage, then forget it</b><i>Flip →</i></span><span class="bk"><strong>Stages are tendencies</strong>Piaget gave me a map, but every kid develops unevenly. Our five-year-old could follow a describe-it clue but not the word "strut." The stage tells you where to start. The test tells you where you're wrong.</span></button>
+<button class="flip" aria-pressed="false"><span class="fr"><span class="m">Ethics</span><b>Design the economy honestly</b><i>Flip →</i></span><span class="bk"><strong>Kids can't see every trick</strong>Persuasive design that adults shrug off can be a problem for kids <span class="cite">(Radesky, 2018)</span>. If a game has currency, rewards or streaks, ask who it serves. Animal Jam taught me to read a kids' shop like a dark pattern.</span></button>
+</div>
+</div></section>
+
+<style>
+.prin{background:light-dark(#EAE2D2,#1C1A14);border-block:1px solid var(--line)}
+.prin h2{font-size:clamp(32px,4.4vw,54px);max-width:16ch}
+.prin .intro2{color:var(--soft);margin-top:14px}
+.stickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,30px);margin-top:40px}
+.st{min-height:230px}
+.st>span{background:var(--card);border:1.5px solid var(--line)!important;position:relative}
+.st .fr::before{content:"";position:absolute;inset:-1.5px -1.5px auto;height:8px;background:var(--dash)}
+.st.got .fr::before,.st .bk::before{content:"";position:absolute;inset:-1.5px -1.5px auto;height:8px;background:var(--c)}
+.st.got{transform:rotate(var(--r))}
+.st .top{display:flex;justify-content:space-between;gap:10px;color:var(--mute);margin-top:4px}
+.st h4{font-size:clamp(22px,2.4vw,27px);margin:12px 0 10px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.st .why{font-size:16px;color:var(--soft);margin:0}
+.st .mine{font-size:17px;line-height:1.45;margin:8px 0 0}
+.st .fr i{margin-top:auto;padding-top:14px;font-style:normal;font-family:'Space Mono',monospace;font-size:13px;color:var(--coralT)}
+@media(max-width:760px){.stickers{grid-template-columns:1fr}}
+</style>
+<section id="principles" class="band prin"><div class="wrap">
+<h2>Eight principles I'd hand a new designer for kids.</h2>
+<p class="intro2">Each one is specific to kids, comes with a developmental reason, and comes from a moment this semester. Flip a sticker to read the moment behind it.</p>
+<div class="stickers" id="stickers"></div>
+</div></section>
+
+<style>
+.cls{background:var(--card);border-bottom:1px solid var(--line)}
+.cls .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,64px);align-items:start}
+.cls h2{font-size:clamp(34px,4.8vw,58px)}
+.cls h2 .f{color:var(--coralT);font-weight:500}
+.cls .g p{font-size:18px;line-height:1.6}
+.loves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.loves div{border:1.5px solid var(--line);padding:14px 16px;background:var(--bg)}
+.loves b{display:block;font-size:18px;line-height:1.15;margin-bottom:4px}
+.loves span{font-size:15px;color:var(--soft);line-height:1.45;display:block}
+.wall{columns:4 220px;column-gap:22px;margin-top:clamp(36px,5vw,56px)}
+.wall .pol{break-inside:avoid;margin:0 0 22px!important;display:block}
+.ph{all:unset;display:block;cursor:zoom-in;width:100%}.ph:focus-visible{outline:3px solid var(--coralT);outline-offset:3px}
+.pol img{display:block;width:100%;height:auto}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(16,15,11,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:min(92vw,1100px);max-height:80vh;width:auto;height:auto;border:8px solid #F4EEE2}
+.lb p{color:#F4EEE2;margin:0;text-align:center}
+.lb button{min-height:44px;padding:0 18px;background:#F4EEE2;color:#1A1814;border:0;font-weight:700}
+.pol{background:var(--bg);border:1.5px solid var(--line);padding:12px 12px 16px;transform:rotate(var(--r));transition:transform .3s}
+.pol:hover{transform:rotate(0) scale(1.03)}
+.pol p{margin:10px 2px 0;font-size:15px}
+@media(max-width:800px){.cls .g,.loves{grid-template-columns:1fr}}
+</style>
+<section id="class" class="band cls"><div class="wrap">
+<div class="g">
+<div>
+<span class="m" style="color:var(--mute)">A thank-you, of sorts</span>
+<h2 style="margin-top:14px">The users who <span class="f">can't speak for themselves.</span></h2>
+</div>
+<div>
+<p class="big">I've always loved kids. What surprised me was how much this class changed how I think about research. Elsewhere, research means asking users what they need. A five-year-old can't tell you, an eight-year-old will say they loved it to make you happy, and a thirteen-year-old might not say anything. So you learn to watch, read and test instead of ask.</p>
+<p>The class practiced what it taught: videos of real kids before we designed, half theory and half hands-on play and playtesting, and readings boiled down to what we needed before designing. Abby's presentations were some of the liveliest I've sat through (they matched her: bold color, great earrings, never boring), and they're part of why this site looks the way it does.</p>
+
+<div class="loves">
+<div><b>Theory, then play</b><span>Every week mixed readings with something we could touch and test.</span></div>
+<div><b>We played games in class</b><span>Who doesn't love that? It was also research.</span></div>
+<div><b>Watching before designing</b><span>Videos of kids made the stages real before we sketched anything.</span></div>
+<div><b>One audience, three ages</b><span>A user completely unlike any I'd designed for, and a different one every round.</span></div>
+</div>
+</div>
+</div>
+<div class="wall" aria-label="Photos from class. Tap one to enlarge."><figure class="pol" style="--r:-2deg;margin:0"><button class="ph" data-src="team.jpg" data-cap="Team Collect, with all of Sound Book mapped out behind us"><img src="team.jpg" alt="Team Collect: Jane, Anika and me in front of our Sound Book plan" loading="lazy"></button><p class="f">Team Collect, with all of Sound Book mapped out behind us</p></figure><figure class="pol" style="--r:1.8deg;margin:0"><button class="ph" data-src="team-silly.jpg" data-cap="Same three people, thirty seconds later"><img src="team-silly.jpg" alt="The three of us pulling faces in front of the whiteboard" loading="lazy"></button><p class="f">Same three people, thirty seconds later</p></figure><figure class="pol" style="--r:-1deg;margin:0"><button class="ph" data-src="blocks.jpg" data-cap="Research, but make it wooden blocks"><img src="blocks.jpg" alt="Colorful wooden blocks, sticks and a shape board spread across a classroom table" loading="lazy"></button><p class="f">Research, but make it wooden blocks</p></figure><figure class="pol" style="--r:1.2deg;margin:0"><button class="ph" data-src="postoffice.jpg" data-cap="Five minutes in, we all wanted to mail a letter"><img src="postoffice.jpg" alt="A HOMER My Post Office play kit with envelopes, stamp stickers and letter templates" loading="lazy"></button><p class="f">Five minutes in, we all wanted to mail a letter</p></figure><figure class="pol" style="--r:-1.6deg;margin:0"><button class="ph" data-src="tocabox.jpg" data-cap=""Collect them all!" Even the toy box knew our verb"><img src="tocabox.jpg" alt="A Toca Boca blind box figure in front of its box, which says Collect them all" loading="lazy"></button><p class="f">"Collect them all!" Even the toy box knew our verb</p></figure><figure class="pol" style="--r:2deg;margin:0"><button class="ph" data-src="speaker.jpg" data-cap="Three lessons from a guest who designs games for kids"><img src="speaker.jpg" alt="Guest speakers at the front of the classroom presenting three things they learned designing games for kids" loading="lazy"></button><p class="f">Three lessons from a guest who designs games for kids</p></figure><figure class="pol" style="--r:-1.3deg;margin:0"><button class="ph" data-src="vr.jpg" data-cap="A guest speaker, deep in VR, with the whole class watching his screen"><img src="vr.jpg" alt="A guest speaker wearing a VR headset while the class watches the game on the projector" loading="lazy"></button><p class="f">A guest speaker, deep in VR, with the whole class watching his screen</p></figure></div>
+</div></section>
+
+<style>
+.mind h2{font-size:clamp(32px,4.4vw,54px)}
+.rows{margin-top:30px;border-top:1.5px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--dash)}
+.row .was{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1.5px;font-size:clamp(18px,2vw,21px);margin:0}
+.row .now{font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.35;margin:0}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
+.close{background:var(--coral);color:#1A1814}
+.close h2{font-size:clamp(34px,5vw,62px);max-width:20ch}
+.close p{font-size:clamp(18px,2vw,21px);margin-top:20px;max-width:60ch}
+</style>
+<section id="mind" class="band mind"><div class="wrap">
+<span class="m" style="color:var(--mute)">Before → after</span>
+<h2 style="margin-top:12px">What changed my mind</h2>
+<div class="rows">
+<div class="row"><p class="was">Collecting is about having.</p><p class="now">Collecting is about using. Abby's Round 1 note turned our second game into a build-what-you-find game.</p></div>
+<div class="row"><p class="was">Kids need clear instructions.</p><p class="now">Kids need clear consequences. Eight-year-olds skip tutorials, but they read a failure that shows them what went wrong.</p></div>
+<div class="row"><p class="was">If something is clear to me, it'll be clear to a kid.</p><p class="now">A five-year-old calling our goat a sheep settled that. I came to Pratt from a design undergrad, and studying information experience design has taught me to trust evidence over instinct. This class made it real: the kid is the judge, not me.</p></div>
+<div class="row"><p class="was">Protecting teens means restricting them.</p><p class="now">Protecting teens means giving them low-stakes practice at judgment, with friends, and with adults as coaches, not referees.</p></div>
+
+<div class="row"><p class="was">Designing for kids is one job.</p><p class="now">There's no such thing as designing "for kids." A five-year-old, an eight-year-old and a thirteen-year-old think, react and play differently, and every kid within an age is different again. You can't generalize, so you test.</p></div>
+
+</div>
+</div></section>
+
+<section class="band close"><div class="wrap">
+<span class="m" style="color:#3A1007">So, what does it mean to be a designer for kids?</span>
+<h2 style="margin-top:14px">It means designing for someone who is changing faster than you can test them.</h2>
+<p>The five-year-old I designed for in October will be a different user by spring. If I keep two things from this class, they're empathy, because kids can't always tell you what they need, and playfulness, because if it isn't fun, they've already left. Beyond that: know the stage, test your words and hints with real kids, keep every system honest, and hand them a little more of the judgment at each age.</p>
+<div style="margin-top:clamp(28px,4vw,44px);padding:22px 26px;background:#FFF3EC;border:1.5px solid #1A1814;max-width:720px;transform:rotate(-1deg)">
+<span class="m" style="color:#6A2A14">The test I'm keeping</span>
+<p class="f" style="font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin:10px 0 0;max-width:none">Design something you would have wanted at that age.</p>
+<p style="font-size:16px;margin:12px 0 0">I'd hand Sound Book to five-year-old me. One day, I'll hand it to my niece.</p>
+</div>
+</div></section>
+
+<style>
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.me .pics{position:relative;height:clamp(380px,38vw,500px)}
+.me .pol{position:absolute;width:min(300px,62%);background:var(--card);border:1.5px solid var(--line);padding:10px 10px 14px}
+.me .pol img{display:block;width:100%;height:auto}
+.me .pol p{margin:10px 2px 0;font-size:15px}
+.me h2{font-size:clamp(38px,5.2vw,64px)}
+.me h2 .f{color:var(--coralT);font-weight:500}
+.me .big{font-size:clamp(18px,2vw,21px);line-height:1.55;margin-top:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);font-weight:700;text-decoration:none}
+.links a:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:800px){.me{grid-template-columns:1fr}.me .pics{height:420px}}
+</style>
+<section id="me" class="band"><div class="wrap me">
+<div class="pics" aria-label="Photos of me with my niece">
+<figure class="pol" style="left:0;top:0;transform:rotate(-4deg);margin:0"><button class="ph" data-src="me-niece-2.jpg" data-cap="Future playtester."><img src="me-niece-2.jpg" alt="Deeksha smiling with her baby niece, who presses a hand to her cheek" loading="lazy" width="720" height="900"></button><p class="f">Future playtester.</p></figure>
+<figure class="pol" style="right:0;bottom:0;transform:rotate(3deg);margin:0"><button class="ph" data-src="me-niece.jpg" data-cap="With my niece."><img src="me-niece.jpg" alt="Deeksha laughing with her baby niece on her lap" loading="lazy" width="720" height="900"></button><p class="f">With my niece.</p></figure>
+</div>
+<div>
+<span class="m" style="color:var(--mute)">The person behind the specimens</span>
+<h2 style="margin-top:12px">Hi, I'm <span class="f">Deeksha.</span></h2>
+<p class="big">I'm a designer doing my MS in Information Experience Design at Pratt. I love making visuals as much as I love figuring out how people actually use them, and this class let me do both, for users a lot shorter than me.</p>
+<p class="big">I've always loved kids. My niece is still too little for Sound Book, but one day she'll be my favorite playtester.</p>
+<div class="links"><a href="https://www.linkedin.com/in/deeksha-saindane-952a00292">LinkedIn</a><a href="https://www.behance.net/deekshasaindane1">Behance</a></div>
+</div>
+</div></section>
+
+<style>
+.refs h2{font-size:28px;margin-bottom:20px}
+.refs ol{list-style:none;padding:0;margin:0;columns:2 340px;column-gap:40px}
+.refs li{font-size:14.5px;line-height:1.5;padding-left:1.6em;text-indent:-1.6em;margin-bottom:10px;break-inside:avoid;color:var(--soft)}
+.refs a{overflow-wrap:anywhere}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--mute);font-size:14px}
+@media(min-width:1100px){footer{padding-left:clamp(110px,9vw,150px)}}
+.tray{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--card);border:1.5px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.tray .slots{display:grid;grid-template-columns:repeat(9,14px);gap:4px}
+.tray .slots i{height:14px;border:1px dashed var(--dash)}
+.tray .slots i.on{border:1px solid var(--line);background:var(--c)}
+.tray .slots i.bonus{display:none}.tray .slots i.bonus.on{display:block;background:var(--gold);border-radius:50%}
+.tray{cursor:pointer;font:inherit;color:inherit;text-align:left}
+.tray .m{font-size:13px}
+.tray .bar{width:90px;height:8px;border:1px solid var(--line);position:relative;overflow:hidden}.tray .bar i{position:absolute;inset:0;width:0;background:var(--coral);transition:width .4s}
+.tray .t{display:block;font:700 12px/1.2 'Space Mono',monospace;color:var(--mute)}
+.tray.done .bar i{background:var(--lime)}
+.flip.seen .fr::after{content:'\2713';position:absolute;right:10px;top:8px;font:700 13px 'Space Mono',monospace}
+.flip>span{position:relative}
+.flip.nudge{animation:boing .6s 2}
+.spark{position:fixed;width:12px;height:12px;pointer-events:none;z-index:50;animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.2);opacity:0}}
+@media(max-width:520px){.tray{right:10px;bottom:10px;padding:8px 10px}.tray .slots{grid-template-columns:repeat(9,10px)}.tray .slots i{height:10px}}
+</style>
+<section id="sources" class="band refs"><div class="wrap">
+<h2>Sources</h2>
+<ol>
+<li>American Academy of Pediatrics, Center of Excellence on Social Media and Youth Mental Health. (2025, December 4). <i>Balancing online safety and independence: Parental monitoring by age.</i> <a href="https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/balancing-online-safety-and-independence-parental-monitoring-by-age/">aap.org</a></li>
+<li>Akter, M., Godfrey, A. J., Kropczynski, J., Lipford, H. R., &amp; Wisniewski, P. J. (2022). From parental control to joint family oversight: Can parents and teens manage mobile online safety and privacy as equals? <i>Proceedings of the ACM on Human-Computer Interaction, 6</i>(CSCW1), Article 57. <a href="https://doi.org/10.1145/3512904">doi.org/10.1145/3512904</a></li>
+<li>Anderson, J. (2025, September 24). <i>Banning cellphones: Quick fix or false hope?</i> [Podcast episode]. Harvard EdCast. <a href="https://www.gse.harvard.edu/ideas/edcast/25/09/banning-cellphones-quick-fix-or-false-hope">gse.harvard.edu</a></li>
+<li>Andoh, E. (2026). AI chatbots and digital companions are reshaping emotional connection. <i>Monitor on Psychology, 57</i>(1). <a href="https://www.apa.org/monitor/2026/01-02/trends-digital-ai-relationships-emotional-connection">apa.org</a></li>
+<li>Best, J. R., &amp; Miller, P. H. (2010). A developmental perspective on executive function. <i>Child Development, 81</i>(6), 1641–1660.</li>
+<li>Blake, P. R., &amp; McAuliffe, K. (2011). "I had so much it didn't seem fair": Eight-year-olds reject two forms of inequity. <i>Cognition, 120</i>(2), 215–224.</li>
+<li>Cone, J. (2016, April 27). The design process behind Toca Boca's infectious apps. <i>Motionographer.</i> <a href="https://motionographer.com/2016/04/27/the-design-process-behind-toca-bocas-infectious-apps/">motionographer.com</a></li>
+<li>Faverio, M., &amp; Sidoti, O. (2025, December 9). <i>Teens, social media and AI chatbots 2025.</i> Pew Research Center. <a href="https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/">pewresearch.org</a></li>
+<li>Haidt, J. (2024, April 9). Yes, social media really is a cause of the epidemic of teenage mental illness. <i>After Babel.</i> <a href="https://www.afterbabel.com/p/phone-based-childhood-cause-epidemic">afterbabel.com</a></li>
+<li>Huang, M., Jhee, C., Sobel, K., Sussman, M., &amp; Tran, C. (2022). <i>Playtest with kids: A digital toolkit for creating great products with kids.</i> Joan Ganz Cooney Center. <a href="https://playtestwithkids.org/">playtestwithkids.org</a></li>
+<li>Kaplan, K. (2026, February 13). <i>UX research with minors: Consent vs. assent.</i> Nielsen Norman Group. <a href="https://www.nngroup.com/articles/research-minors-consent/">nngroup.com</a></li>
+<li>Kendrick, A. (2019, April 28). <i>Usability testing with minors: 16 tips.</i> Nielsen Norman Group. <a href="https://www.nngroup.com/articles/usability-testing-minors/">nngroup.com</a></li>
+<li>Liu, F. (2018, July 8). <i>Design for kids based on their stage of physical development.</i> Nielsen Norman Group. <a href="https://www.nngroup.com/articles/children-ux-physical-development/">nngroup.com</a></li>
+<li>McLeod, S. (2025). <i>Preoperational stage of cognitive development.</i> Simply Psychology. <a href="https://www.simplypsychology.org/preoperational.html">simplypsychology.org</a></li>
+<li>McLeod, S. (2026). <i>Concrete operational stage of cognitive development.</i> Simply Psychology. <a href="https://www.simplypsychology.org/concrete-operational.html">simplypsychology.org</a></li>
+<li>Mori, Y., Silwal, S., Wan Mohd Yunus, W. M. A., &amp; Sourander, A. (2026). Long-term trends in screen time use among children and adolescents: A systematic review including pre- and post-COVID periods. <i>Clinical Child Psychology and Psychiatry.</i> <a href="https://doi.org/10.1177/13591045261432532">doi.org/10.1177/13591045261432532</a></li>
+<li>Ortiz De Leon, A. (2025, November 21). The youth online safety movement needs to respect children's autonomy. <i>Tech Policy Press.</i> <a href="https://www.techpolicy.press/the-youth-online-safety-movement-needs-to-respect-childrens-autonomy/">techpolicy.press</a></li>
+<li>Radesky, J. (2018, February 6). Persuasive digital design: Appealing to adults, problematic for kids? <i>Michigan Medicine Health Lab.</i> <a href="https://www.michiganmedicine.org/health-lab/persuasive-digital-design-appealing-adults-problematic-kids">michiganmedicine.org</a></li>
+<li>Rood, E. (2026). <i>Potential power: Developing quality immersive content for tweens and teens.</i> Joan Ganz Cooney Center at Sesame Workshop. <a href="https://files.eric.ed.gov/fulltext/ED683041.pdf">files.eric.ed.gov</a></li>
+<li>Schäfer, R., Sahabi, S., Brocker, A., &amp; Borchers, J. (2024). Growing up with dark patterns: How children perceive malicious user interface designs. In <i>Proceedings of the 13th Nordic Conference on Human-Computer Interaction (NordiCHI '24)</i> (Article 25, pp. 1–17). ACM. <a href="https://doi.org/10.1145/3679318.3685358">doi.org/10.1145/3679318.3685358</a></li>
+<li>Yeager, D. S., Dahl, R. E., &amp; Dweck, C. S. (2018). Why interventions to influence adolescent behavior often fail but could succeed. <i>Perspectives on Psychological Science, 13</i>(1), 101–122. <a href="https://doi.org/10.1177/1745691617722620">doi.org/10.1177/1745691617722620</a></li>
+</ol>
+</div></section>
+
+<footer><span>Deeksha Saindane · MS Information Experience Design, Pratt Institute</span><span>Team Collect: Deeksha Saindane, Anika Majumder, Jane Nguyen</span><span class="m">Hint: there's a secret word. It's the verb.</span></footer>
+
+<button class="tray" id="tray" aria-label="Your card collection. Tap to jump to the next unflipped card."><span><span class="t">Cards collected</span><span class="m" id="count">0 / 0</span></span><span class="bar"><i id="barFill"></i></span><span class="m">Next →</span></button>
+<div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img id="lbImg" alt=""><p class="f" id="lbCap"></p><button id="lbX">Close</button></div>
+
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)};
+
+let AC;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+const voice=(type,f0,f1,dur,opts={})=>{const a=ac();if(!a)return;const t=a.currentTime+(opts.at||0),o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);lp.type='lowpass';lp.frequency.value=opts.lp||1200;
+if(opts.vib){const v=a.createOscillator(),vg=a.createGain();v.frequency.value=opts.vib;vg.gain.value=opts.depth||8;v.connect(vg);vg.connect(o.frequency);v.start(t);v.stop(t+dur)}
+g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(opts.vol||.25,t+.04);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(lp);lp.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)};
+const SND={
+moo:()=>voice('sawtooth',150,105,1.1,{lp:520,vib:5,depth:6,vol:.3}),
+quack:()=>{voice('square',620,380,.16,{lp:1600});voice('square',600,360,.16,{lp:1600,at:.22})},
+crow:()=>{[0,.18,.36].forEach((d,i)=>voice('sawtooth',520+i*120,700+i*160,.17,{lp:2200,at:d}));voice('sawtooth',900,600,.5,{lp:2200,at:.56})},
+neigh:()=>voice('sawtooth',700,320,.9,{lp:1800,vib:18,depth:60,vol:.2}),
+maa:()=>voice('sawtooth',380,300,.7,{lp:1400,vib:11,depth:30,vol:.22}),
+ding:()=>{voice('sine',880,880,.25,{vol:.2});voice('sine',1320,1320,.35,{vol:.15,at:.12})},
+boop:()=>voice('triangle',300,200,.2,{vol:.2}),
+boing:()=>voice('sine',180,620,.35,{vol:.25,vib:14,depth:50}),
+stamp:()=>voice('square',140,60,.18,{lp:600,vol:.3})};
+
+/* hero specimens */
+$('#tMoo').addEventListener('click',()=>{SND.moo();const t=$('#tMoo');t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');});
+$('#tGear').addEventListener('click',()=>{SND.boing();const t=$('#tGear');t.classList.remove('spin');void t.offsetWidth;t.classList.add('spin');});
+const FL=[['#3BBF5A','green flag','"valid"'],['#FFD400','yellow flag','"kinda sus"'],['#FF5A5F','red flag','"nope"']];let fi=1;
+$('#tFlag').addEventListener('click',()=>{fi=(fi+1)%3;$('#flagCloth').setAttribute('fill',FL[fi][0]);$('#flagTxt').innerHTML='No. 003: a '+FL[fi][1]+'<br>'+FL[fi][2]+'<br>Flag or Not?';SND.stamp();});
+
+/* age numerals: tap jokes + count up */
+const JOKES={'5':["I'm five and THREE QUARTERS.","Again! Again!","Moo."],'8':["Actually I'm eight AND A HALF.","I already know how to do this. Skip the tutorial.","Is that a fair trade though?"],'13':["Ugh. Mom.","That's a beige flag.","I'm not mad, it's just a vibe."]};
+$$('.ch .num').forEach(b=>{let i=0;b.addEventListener('click',()=>{const j=JOKES[b.dataset.age];toast(j[i++%j.length]);SND.boop()})});
+const counted=new Set();
+const countUp=(el,from,to)=>{if(rm){el.firstChild.nodeValue=to;return}let n=from;const st=()=>{el.firstChild.nodeValue=n;if(n<to){n++;setTimeout(st,90)}};st()};
+if('IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!counted.has(e.target)){counted.add(e.target);const a=+e.target.dataset.age;countUp(e.target,a===5?1:a===8?5:8,a)}}),{threshold:.3});
+$$('.ch .num').forEach(n=>io.observe(n));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io2.unobserve(e.target);const b=e.target,to=+b.dataset.n;if(rm)return;let n=0;const step=Math.max(1,Math.round(to/24));const t=setInterval(()=>{n=Math.min(to,n+step);b.textContent=n;if(n>=to)clearInterval(t)},40)}}),{threshold:.6});
+$$('.nums b').forEach(b=>io2.observe(b));
+const rl=$$('.rail a');const sec=rl.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)rl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});sec.forEach(x=>io3.observe(x));
+}
+$$('.toc a').forEach(a=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));
+
+/* flip cards */
+document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(!f||e.target.closest('a'))return;const on=f.getAttribute('aria-pressed')!=='true';f.setAttribute('aria-pressed',on?'true':'false');if(on&&window.__collect)window.__collect(f)});
+
+
+const P=[
+{c:'#FF9A76',r:'-1.2deg',age:'Age 5',t:'Let a voice do the explaining.',why:'Most five-year-olds can\'t read, so text on screen is noise to them. Spoken prompts and sound carry the instructions.',mine:'We threw out robotic AI voices for a real person recorded in a studio. Kids follow a voice that sounds like it\'s talking to them.'},
+{c:'#2B3A8C',r:'1deg',age:'Ages 5 → 8',t:'Make kids use what they collect.',why:'Concrete operational kids love to classify and compare. A collection that just sits in an album wastes that skill.',mine:'Abby asked why our sound stickers just sat in a book. In Round 2, every part you salvaged became a piece of an invention.'},
+{c:'#E5583A',r:'.8deg',age:'Age 8',t:'Teach through failure, not tutorials.',why:'Eight-year-olds like being experts and skip instructions. A failure that shows its cause teaches without telling.',mine:'"Too much boing!" taught more about springs than any instruction screen could have. Try it in the real game.'},
+{c:'#C9E33A',r:'-.8deg',age:'Every age',t:'Test your words, not just your screens.',why:'Vocabulary grows unevenly, and adults are bad at guessing which words a kid knows.',mine:'"Strut" stumped a five-year-old in Round 1. In Round 2 we lost points for words too hard for an eight-year-old. You can\'t eyeball reading level.'},
+{c:'#FF9A76',r:'1.3deg',age:'Ages 5 + 8',t:'A hint has to point where kids are looking.',why:'Young kids have limited working memory, so a vague or misplaced hint costs them the whole task.',mine:'Our Round 1 glow on the right animal worked. Our Round 2 treasure hint sent players to the wrong place. Same idea, very different results.'},
+{c:'#2B3A8C',r:'-1deg',age:'Age 8+',t:'Keep the game\'s economy honest.',why:'Kids this age care deeply about fairness but can\'t yet spot every manipulative design.',mine:'Animal Jam\'s split between earned gems and paid sapphires taught me to read a kids\' shop the way I\'d read a dark pattern.'},
+{c:'#E5583A',r:'.9deg',age:'Ages 12–15',t:'Hand teens judgment, not answers.',why:'Teens can weigh hypotheticals and want autonomy. Controlling designs push them to hide instead of think.',mine:'Flag or Not? never scores a flag as correct. After the plot twist everyone gets one re-flag, and changing your mind earns the U-Turn stamp.'},
+{c:'#C9E33A',r:'-1.1deg',age:'Every age',t:'Design safety in, not on.',why:'Kids find workarounds for locks. Limits built into how the game works are much harder to get around.',mine:'In the secret case, real names become code names before anyone sees them, and nothing is ever saved. The game can\'t be turned on a real classmate.'}];
+/* principle stickers */
+const stk=$('#stickers'),count=$('#count');
+stk.innerHTML=P.map((p,i)=>`<button class="flip st" aria-pressed="false" data-i="${i}" style="--c:${p.c};--r:${p.r}"><span class="fr"><span class="top m"><span>Principle no. 0${i+1}</span><span>${esc(p.age)}</span></span><h4>${esc(p.t)}</h4><p class="why">${esc(p.why)}</p><i>Flip to collect →</i></span><span class="bk"><span class="top m"><span>Where I learned it</span><span>${esc(p.age)}</span></span><p class="mine f">${esc(p.mine)}</p></span></button>`).join('');
+const ALL=$$('.flip'),got=new Set();let bonus=false;
+const upd=()=>{count.textContent=got.size+' / '+ALL.length+(bonus?' + bonus':'');$('#barFill').style.width=(got.size/ALL.length*100)+'%';$('#tray').classList.toggle('done',got.size===ALL.length)};upd();
+const collect=f=>{const i=ALL.indexOf(f);if(i<0||got.has(i))return;got.add(i);f.classList.add('seen');if(f.classList.contains('st'))f.classList.add('got');upd();SND.ding();
+if(got.size===ALL.length)toast('Every card collected. That\'s the whole semester in your pocket.');else if(got.size===Math.ceil(ALL.length/2))toast('Halfway through the collection. An eight-year-old would not stop now.')};
+window.__collect=collect;
+$('#tray').addEventListener('click',()=>{const n=ALL.find((f,i)=>!got.has(i));if(!n){toast('Nothing left to flip. You collected them all.');return}n.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});n.classList.remove('nudge');void n.offsetWidth;n.classList.add('nudge')});
+
+/* lightbox */
+let lastF=null;const lb=$('#lb');
+const closeLb=()=>{lb.classList.remove('open');if(lastF)lastF.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;lastF=b;$('#lbImg').src=b.dataset.src;$('#lbImg').alt=b.querySelector('img').alt;$('#lbCap').textContent=b.dataset.cap;lb.classList.add('open');$('#lbX').focus()});
+$('#lbX').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+
+/* click sparks: every click is collected */
+const COLS=['#E5583A','#2B3A8C','#C9E33A','#FF9A76','#FFD400'];let clicks=0;
+document.addEventListener('pointerdown',e=>{if(rm||e.target.closest('button,a,summary,input,.lb'))return;clicks++;for(let k=0;k<6;k++){const s=document.createElement('span');s.className='spark';s.style.left=e.clientX-6+'px';s.style.top=e.clientY-6+'px';s.style.background=COLS[k%5];if(k%2)s.style.borderRadius='50%';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(Math.random()*-110-20)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
+if(clicks===15)toast('You\'ve collected 15 clicks. Toddlers would be proud.');if(clicks===40)toast('40 clicks. Okay, you can stop now. (You won\'t.)')});
+
+/* secret word */
+let buf='';document.addEventListener('keydown',e=>{if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-7);if(buf==='collect'&&!bonus){bonus=true;upd();toast('Bonus sticker: Leave room for play. You found the secret word.');[0,.12,.24,.36].forEach(d=>voice('triangle',523*(1+d*1.5),523*(1+d*1.5),.3,{vol:.18,at:d}));
+if(!rm)for(let k=0;k<40;k++){const s=document.createElement('span');s.className='spark';s.style.left=innerWidth/2+'px';s.style.top=innerHeight/2+'px';s.style.background=COLS[k%5];s.style.width=s.style.height='14px';s.style.setProperty('--dx',(Math.random()*700-350)+'px');s.style.setProperty('--dy',(Math.random()*-500+100)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}});
+}
+</script>
+</body>
+</html>
