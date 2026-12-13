@@ -623,7 +623,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div></section>
 
 <style>
-.refs h2{font-size:28px;margin-bottom:20px}
+.refs summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}.refs summary::-webkit-details-marker{display:none}.refs details[open] summary{color:var(--ink)}
+@media(min-width:1100px){#sources{padding-left:clamp(110px,9vw,150px)!important}}
 .refs ol{list-style:none;padding:0;margin:0;columns:2 340px;column-gap:40px}
 .refs li{font-size:14.5px;line-height:1.5;padding-left:1.6em;text-indent:-1.6em;margin-bottom:10px;break-inside:avoid;color:var(--soft)}
 .refs a{overflow-wrap:anywhere}
@@ -646,9 +647,9 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.2);opacity:0}}
 @media(max-width:520px){.tray{right:10px;bottom:10px;padding:8px 10px}.tray .slots{grid-template-columns:repeat(9,10px)}.tray .slots i{height:10px}}
 </style>
-<section id="sources" class="band refs"><div class="wrap">
-<h2>Sources</h2>
-<ol>
+<section id="sources" class="refs" style="padding:18px max(5vw,18px) 8px"><div class="wrap">
+<details id="srcd"><summary class="m">Sources (21)</summary>
+<ol style="margin-top:18px">
 <li>American Academy of Pediatrics, Center of Excellence on Social Media and Youth Mental Health. (2025, December 4). <i>Balancing online safety and independence: Parental monitoring by age.</i> <a href="https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/balancing-online-safety-and-independence-parental-monitoring-by-age/">aap.org</a></li>
 <li>Akter, M., Godfrey, A. J., Kropczynski, J., Lipford, H. R., &amp; Wisniewski, P. J. (2022). From parental control to joint family oversight: Can parents and teens manage mobile online safety and privacy as equals? <i>Proceedings of the ACM on Human-Computer Interaction, 6</i>(CSCW1), Article 57. <a href="https://doi.org/10.1145/3512904">doi.org/10.1145/3512904</a></li>
 <li>Anderson, J. (2025, September 24). <i>Banning cellphones: Quick fix or false hope?</i> [Podcast episode]. Harvard EdCast. <a href="https://www.gse.harvard.edu/ideas/edcast/25/09/banning-cellphones-quick-fix-or-false-hope">gse.harvard.edu</a></li>
@@ -670,7 +671,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
 <li>Rood, E. (2026). <i>Potential power: Developing quality immersive content for tweens and teens.</i> Joan Ganz Cooney Center at Sesame Workshop. <a href="https://files.eric.ed.gov/fulltext/ED683041.pdf">files.eric.ed.gov</a></li>
 <li>Schäfer, R., Sahabi, S., Brocker, A., &amp; Borchers, J. (2024). Growing up with dark patterns: How children perceive malicious user interface designs. In <i>Proceedings of the 13th Nordic Conference on Human-Computer Interaction (NordiCHI '24)</i> (Article 25, pp. 1–17). ACM. <a href="https://doi.org/10.1145/3679318.3685358">doi.org/10.1145/3679318.3685358</a></li>
 <li>Yeager, D. S., Dahl, R. E., &amp; Dweck, C. S. (2018). Why interventions to influence adolescent behavior often fail but could succeed. <i>Perspectives on Psychological Science, 13</i>(1), 101–122. <a href="https://doi.org/10.1177/1745691617722620">doi.org/10.1177/1745691617722620</a></li>
-</ol>
+</ol></details>
 </div></section>
 
 <footer><span>Deeksha Saindane · MS Information Experience Design, Pratt Institute</span><span>Team Collect: Deeksha Saindane, Anika Majumder, Jane Nguyen</span><span class="m">Hint: there's a secret word. It's the verb.</span></footer>
@@ -721,6 +722,7 @@ const rl=$$('.rail a');const sec=rl.map(a=>document.getElementById(a.getAttribut
 const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)rl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});sec.forEach(x=>io3.observe(x));
 }
 $$('.toc a').forEach(a=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));
+$$('a[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#srcd').open=true}));
 
 /* flip cards */
 document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(!f||e.target.closest('a'))return;const on=f.getAttribute('aria-pressed')!=='true';f.setAttribute('aria-pressed',on?'true':'false');if(on&&window.__collect)window.__collect(f)});
